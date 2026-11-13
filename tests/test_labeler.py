@@ -72,6 +72,11 @@ def test_compatible_and_homonym_keys():
     assert compatible("Jane Suja", "Jane Shujau")
     assert compatible("Waheedh Example", "Waheed Example")
     assert not compatible("Ali Zorvan", "Abdulla Zorvan")
+    assert compatible("Adbul Sattar", "Abdul Sattar")  # one typo per word
+    assert compatible("Jane AbdulRahmaan", "Jane Abdul Rahman")  # joined words
+    assert not compatible("Ali Kopa", "Ali Zorvan")
+    assert clean_name("jane doe", RULES) == "Jane Doe" and clean_name("Jane doe", RULES) == "Jane Doe"
+    assert clean_name("Jane McDoe", RULES) == "Jane McDoe"
     assert name_key("Example Rasheed") == name_key("Example Rashid")
     assert name_key("Hassan Example") != name_key("Hussain Example")
     assert name_key("Jane Roe") != name_key("Roe Jane")
