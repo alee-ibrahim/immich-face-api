@@ -73,6 +73,9 @@ def test_compatible_and_homonym_keys():
     assert compatible("Waheedh Example", "Waheed Example")
     assert not compatible("Ali Zorvan", "Abdulla Zorvan")
     assert compatible("Adbul Sattar", "Abdul Sattar")  # one typo per word
+    assert not compatible("Abdul Salaam Example", "Abdulla Shazeem")  # short skeletons must match exactly
+    assert compatible("Mumthazim Example", "Munthazim Example")
+    assert not compatible("Example Hameed", "Ahmed Example")  # hmd vs ahmd: no tolerance for short skeletons
     assert compatible("Jane AbdulRahmaan", "Jane Abdul Rahman")  # joined words
     assert not compatible("Ali Kopa", "Ali Zorvan")
     assert compatible("Abdul Salaam Example", "Abdulsalaam Example")
