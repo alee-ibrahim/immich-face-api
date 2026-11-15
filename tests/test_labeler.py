@@ -189,7 +189,9 @@ def test_identities_join_by_face_and_prefer_web_spelling():
 
 def test_identities_conflict_and_homonym():
     a, b = person(), person()
-    ids = build_identities([ref("folder:1", "folder", "Ali Zorvan", a), ref("web:s:1", "web", "Abdulla Zorvan", a, 1)], T)
+    ids = build_identities(
+        [ref("folder:1", "folder", "Ali Zorvan", a), ref("web:s:1", "web", "Abdulla Zorvan", a, 1)], T
+    )
     assert len(ids) == 1 and ids[0].conflicts == ["Ali Zorvan"]
     ids = build_identities(
         [
@@ -882,7 +884,7 @@ def test_look_alike_guard_holds_in_the_batched_vote(monkeypatch):
         "NT": np.stack([face_of(twin) for _ in range(10)]),
         "NC": np.stack([face_of(c) for _ in range(10)]),
     }
-    names = {"NA": "Ahmed Example", "NT": "Jane Example Roe", "NC": "Sam Example"}
+    names = {"NA": "Jane Doe", "NT": "Jane Example Roe", "NC": "Sam Example"}
     unnamed = {f"A{i}": np.stack([face_of(a) for _ in range(6)]) for i in range(3)}
     unnamed |= {f"C{i}": np.stack([face_of(c) for _ in range(6)]) for i in range(3)}
     unnamed["X"] = np.stack([face_of(person()) for _ in range(4)])
